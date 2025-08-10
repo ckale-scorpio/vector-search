@@ -1,0 +1,29 @@
+{
+  "name": "vector-search",
+  "version": "1.0.0",
+  "description": "search web interface over web page content stored in a vector db",
+  "homepage": "https://github.com/ckale-scorpio/vector-search#readme",
+  "bugs": {
+    "url": "https://github.com/ckale-scorpio/vector-search/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckale-scorpio/vector-search.git"
+  },
+  "license": "ISC",
+  "author": "Chetan Kale",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.1",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@llamaindex/openai": "^0.4.16",
+    "llamaindex": "^0.11.26",
+    "zod": "^3.25.76"
+  }
+}
