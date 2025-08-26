@@ -15,15 +15,36 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "mocha"
+    "build": "tsc",
+    "start": "ts-node src/index.ts",
+    "dev": "ts-node --watch src/index.ts",
+    "test": "mocha --require ts-node/register test/**/*.test.ts"
   },
   "devDependencies": {
+    "@types/chai": "^5.2.2",
+    "@types/mocha": "^10.0.10",
     "@types/node": "^24.2.1",
+    "chai": "^6.0.1",
+    "mocha": "^11.7.1",
+    "ts-node": "^10.9.2",
     "typescript": "^5.9.2"
   },
   "dependencies": {
+    "@llamaindex/huggingface": "^0.1.26",
     "@llamaindex/openai": "^0.4.16",
+    "@llamaindex/qdrant": "^0.1.29",
+    "@llamaindex/readers": "^3.1.18",
+    "@llamaindex/workflow": "^1.1.20",
+    "@qdrant/qdrant-js": "^1.15.0",
+    "@supabase/supabase-js": "^2.56.0",
+    "axios": "^1.11.0",
+    "cheerio": "^1.1.2",
+    "dotenv": "^17.2.1",
+    "gpt-tokenizer": "^2.9.0",
+    "llama-cloud-services": "^0.3.1",
     "llamaindex": "^0.11.26",
+    "true-myth": "^9.1.0",
+    "whatwg-url": "^14.2.0",
     "zod": "^3.25.76"
   }
 }

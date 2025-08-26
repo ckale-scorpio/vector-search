@@ -1,5 +1,8 @@
 # source - https://github.com/github/gitignore/commit/de28afe56c20c1adbbf88ec129db63ea91317bd8
 
+# lib
+lib/
+
 # Logs
 logs
 *.log
