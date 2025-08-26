@@ -45,13 +45,19 @@ export class HtmlParser {
 
   private removeUnwantedElements($: CheerioAPI): void {
     // Remove navigation, sidebars, footers, etc.
-    $('nav, .nav, .navigation, .sidebar, .infobox, .toc, .mw-editsection, .mw-references-wrap, .reflist, .catlinks, .mw-footer, .mw-indicators, .ambox, .mbox').remove();
+    $('nav, .nav, .navigation, .sidebar, .infobox, .toc, .mw-editsection, .mw-references-wrap, .reflist, .catlinks, .mw-footer, .mw-indicators, .ambox, .mbox, .metadata, .hatnote, .thumb, .thumbinner, .thumbcaption').remove();
     
     // Remove script and style tags
     $('script, style, noscript').remove();
     
     // Remove edit links and other Wikipedia-specific elements
-    $('.mw-editsection, .mw-editsection-like, .mw-editsection-bracket').remove();
+    $('.mw-editsection, .mw-editsection-like, .mw-editsection-bracket, .mw-editsection-divider').remove();
+    
+    // Remove language links and other navigation elements
+    $('.interlanguage-link, .interwiki-link, .mw-jump-link, .mw-jump').remove();
+    
+    // Remove table of contents
+    $('.toc, #toc, .toccolours').remove();
   }
 
   private extractHeadingContents($: CheerioAPI): HeadingContent[] {
@@ -68,12 +74,13 @@ export class HtmlParser {
       }
 
       const headingLevel = parseInt(headingElement.tagName.charAt(1));
-      const headingId = $heading.attr('id') || $heading.attr('id') || undefined;
+      const headingId = $heading.attr('id') || undefined;
 
       // Get content until next heading of same or higher level
       const content = this.getContentUntilNextHeading($, $heading, headingLevel);
 
-      if (content.trim()) {
+      // Include headings even if they have minimal content, as they might be section headers
+      if (content.trim() || headingText.length > 0) {
         headingContents.push({
           heading: headingText,
           headingLevel,
@@ -112,10 +119,19 @@ export class HtmlParser {
         }
       }
 
-      // Collect text content
-      if (tagName === 'p' || tagName === 'div' || tagName === 'ul' || tagName === 'ol') {
-        const elementText = $nextElement.text().trim();
-        if (elementText) {
+      // Skip certain elements that shouldn't be included in content
+      if (tagName === 'script' || tagName === 'style' || tagName === 'noscript' || 
+          tagName === 'nav' || tagName === 'header' || tagName === 'footer' ||
+          $nextElement.hasClass('mw-editsection') || $nextElement.hasClass('toc')) {
+        $nextElement = $nextElement.next();
+        continue;
+      }
+
+      // Collect text content from various elements
+      const elementText = $nextElement.text().trim();
+      if (elementText && elementText.length > 0) {
+        // Only add if it's meaningful content (not just whitespace or single characters)
+        if (elementText.length > 3 && !/^[^\w]*$/.test(elementText)) {
           content += elementText + '\n\n';
         }
       }
